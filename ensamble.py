@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import json 
-import pathlib as Path
+from pathlib import Path
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import (
     AdaBoostClassifier,
@@ -114,6 +114,7 @@ def evaluar_modelos_ensamble(
             _graficar_importancia(pipe, nombre)
 
     tabla_comparativa = pd.DataFrame(resumen).sort_values(by="f1_macro", ascending=False)
+
     with open(directorio_artifacts / "resultado_prediccion.json", "w", encoding="utf-8") as f:
         json.dump(resumen, f, indent=4, ensure_ascii=False)
     with open(directorio_artifacts / "pipelines_entrenados.json", "w", encoding="utf-8") as f:
