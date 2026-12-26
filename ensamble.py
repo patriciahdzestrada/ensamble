@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import json 
+import joblib
 from pathlib import Path
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import (
@@ -117,8 +118,8 @@ def evaluar_modelos_ensamble(
 
     with open(directorio_artifacts / "resultado_prediccion.json", "w", encoding="utf-8") as f:
         json.dump(resumen, f, indent=4, ensure_ascii=False)
-    with open(directorio_artifacts / "pipelines_entrenados.json", "w", encoding="utf-8") as f:
-            json.dump(pipelines_entrenados, f, indent=4, ensure_ascii=False)
+    for nombre, pipe in pipelines_entrenados.items():
+        joblib.dump(pipe, directorio_artifacts / f"{nombre}.joblib")
     return pipelines_entrenados, tabla_comparativa
 
 

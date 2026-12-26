@@ -45,7 +45,7 @@ pipeline {
                                 -e MPLBACKEND=Agg \
                                 -v "${WORKSPACE}/reports:/app/reports" \
                                 etl-pytest:${BUILD_NUMBER} \
-                                python -c "from ensamble import evaluar_modelos_ensamble; evaluar_modelos_ensamble(ruta_csv='data/recursos_humanos.csv', mostrar_graficas=False, directorio_artifacts='/app/reports')"
+                                python -c "from ensamble import evaluar_modelos_ensamble; evaluar_modelos_ensamble(ruta_csv='data/drugs.csv', mostrar_graficas=False, directorio_artifacts='/app/reports')"
                         ''',
                         returnStatus: true
                     )
