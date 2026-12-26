@@ -35,15 +35,21 @@ def _graficar_importancia(pipeline: Pipeline, nombre_modelo: str) -> None:
 
 
 def evaluar_modelos_ensamble(
-    ruta_csv: str,
+    ruta_csv: str | Path,
     columna_objetivo: str = "Drug",
     columnas_categoricas: list[str] | None = None,
     test_size: float = 0.2,
     random_state: int = 1,
     mostrar_graficas: bool = True,
+    directorio_artifacts: str | Path | None = None,  # <-- agregar esto
 ) -> tuple[dict[str, Pipeline], pd.DataFrame]:
-    """Entrena y compara modelos de ensamble en un Pipeline sin fuga de datos."""
-    
+    """Entrena, compara y guarda modelos de ensamble y métricas en artifacts."""
+    if directorio_artifacts is None:
+        directorio_artifacts = Path(__file__).resolve().parent / "reports"
+    else:
+        directorio_artifacts = Path(directorio_artifacts)
+
+    directorio_artifacts.mkdir(parents=True, exist_ok=True)
     
     df = pd.read_csv(ruta_csv)
     X = df.drop(columns=[columna_objetivo])
@@ -108,8 +114,6 @@ def evaluar_modelos_ensamble(
             _graficar_importancia(pipe, nombre)
 
     tabla_comparativa = pd.DataFrame(resumen).sort_values(by="f1_macro", ascending=False)
-    directorio_artifacts =Path(__file__).resolve().parent / "reports"
-    directorio_artifacts.mkdir(parents=True, exist_ok=True)
     with open(directorio_artifacts / "resultado_prediccion.json", "w", encoding="utf-8") as f:
         json.dump(resumen, f, indent=4, ensure_ascii=False)
     with open(directorio_artifacts / "pipelines_entrenados.json", "w", encoding="utf-8") as f:
